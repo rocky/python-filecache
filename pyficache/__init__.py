@@ -135,8 +135,10 @@ from pyficache.main import (
     update_cache,
     update_script_cache,
 )
+from pyficache.reader import open as open
 from pyficache.version import __version__
 
+# Keep open out of __all__ so a star import won't shadow the built-in.
 __all__ = [
     "__version__",
     "PYVER",

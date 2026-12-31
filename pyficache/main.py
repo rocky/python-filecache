@@ -994,7 +994,13 @@ def update_cache(filename, opts=default_opts, module_globals=None) -> Optional[s
             for filename in fname_list:
                 try:
                     stat = os.stat(filename)
+                    # A stale linecache entry can undo a more recent file read.
+                    linecache.checkcache(filename)
                     unstripped_lines: List[str] = linecache.getlines(filename)
+                    # Python 3.13+ synthesizes a blank line for an empty file.
+                    # Fall through to the file read for an empty iterator.
+                    if stat.st_size == 0 and unstripped_lines == ["\n"]:
+                        break
                     # Strip \n in Python linecache'd lines only if the line is NOT exactly "\n".
                     stripped_lines = [
                         line.removesuffix("\n") if line != "\n" else line
