@@ -62,6 +62,26 @@ Summary
     # Check for modifications of all cached files.
     pyficache.update_cache()
 
+Reading a snapshot
+------------------
+
+Use ``pyficache.open()`` to iterate over plain cached text. Each reader
+keeps its own position and sees the same version until it closes.
+
+.. code:: python
+
+    import pyficache
+
+    with pyficache.open("example.py") as source:
+        for line in source:
+            print(line, end="")
+
+As with ``getlines()``, call ``pyficache.checkcache("example.py")``
+to refresh the cache before opening a new reader. Readers already
+open are unaffected. Only text reads (``"r"`` or ``"rt"``) with the default
+options are supported. Writes, binary mode and custom decoding options
+are unavailable because the cache already holds decoded text.
+
 Credits
 -------
 
